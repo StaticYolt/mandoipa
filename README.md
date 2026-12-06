@@ -3,7 +3,7 @@
 A static site for learning Putonghua IPA in the conventions of Yen-Hwei Lin, *The Sounds of Chinese* (Cambridge, 2007), Chapter 6.
 
 - **Vowel chart**: click a vowel to hear it and copy it. Putonghua vowels sit on a tinted circle; an "off the chart" tray holds [ɹ̩], [əɹ] and the glides.
-- **All the other IPA symbols**: Lin's 22 consonants, the full pulmonic consonant chart, diacritics, tone letters, non-pulmonics and other Mandarin notations, each one click from the clipboard.
+- **Putonghua consonants**: Lin's 22 Putonghua consonants with their pinyin letters, each one click from the clipboard.
 - **Conventions**: the initials, finals and tone tables every answer is computed from.
 - **Quiz**: pinyin → IPA and IPA → pinyin, multiple choice or typed, syllables or words. Wrong answers show which part (initial, glide, rime, tone) broke and the rule behind it.
 
