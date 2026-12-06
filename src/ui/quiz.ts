@@ -279,17 +279,20 @@ export function quizSection(): HTMLElement {
     const p2i = item.dir === 'p2i';
     const answer = p2i ? ipaText(item.ipa.text) : h('span', { class: 'py-mid' }, formatPinyin(item.ipa.written));
     const nextBtn = h('button', { type: 'button', class: 'btn', onclick: () => next() }, total() && index >= total() ? 'See results' : 'Next question');
-    feedback.replaceChildren(
+    const nodes: HTMLElement[] = [
       h('div', { class: `verdict ${ok ? 'ok' : 'no'}` },
         h('p', { class: 'verdict-title' }, ok ? 'Correct.' : given ? 'Not quite.' : 'Answer'),
         h('p', {}, ok ? 'Lin writes ' : 'Lin’s answer: ', answer),
         extra ? h('p', { class: 'small' }, extra) : null,
       ),
-      ok
-        ? h('details', { class: 'why' }, h('summary', {}, 'Why this answer'), breakdown(item, null))
-        : h('div', {}, diffs && diffs.length ? h('p', { class: 'small muted' }, 'Highlighted: the parts that differ, with the rule for each.') : null, breakdown(item, diffs && diffs.length ? diffs : null)),
-      h('div', { class: 'next-row' }, nextBtn),
-    );
+    ];
+    if (!ok) {
+      nodes.push(
+        h('div', {}, diffs && diffs.length ? h('p', { class: 'small muted' }, 'Highlighted: the parts that differ, with the rule for each.') : null, breakdown(item, diffs && diffs.length ? diffs : null)),
+      );
+    }
+    nodes.push(h('div', { class: 'next-row' }, nextBtn));
+    feedback.replaceChildren(...nodes);
     // Update the score line
     const head = stage.querySelector('.q-head');
     head?.replaceWith(header());
