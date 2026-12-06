@@ -220,13 +220,11 @@ table.ref { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .slotted .wrong, .tone-num.wrong { background: var(--warn-soft); color: var(--warn); border-radius: 3px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .bd-notes { display: grid; gap: 4px; font-size: 0.92rem; }
 .slot-label { display: inline-block; min-width: 4.2rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
-.why summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; margin-bottom: 8px; }
 .next-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .done { justify-items: start; }
 .score-big { font-size: 2.6rem; font-weight: 600; line-height: 1; }
 .misses { display: grid; gap: 6px; width: 100%; }
 .misses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 8px 12px; background: var(--sunk); border-radius: 10px; font-size: 1.1rem; }
-.rules-stop { margin-top: 16px; }
 
 /* Footer, toast */
 .site-foot { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 48px; color: var(--muted); font-size: 0.85rem; }

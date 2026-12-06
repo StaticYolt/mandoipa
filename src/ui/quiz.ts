@@ -1,6 +1,6 @@
 import { QUIZ_PALETTE } from '../data/symbols';
 import { SYLLABLES } from '../data/syllables';
-import { RULES_STOP, WORDS } from '../data/words';
+import { WORDS } from '../data/words';
 import { wordToIpa, type Slot, type WordIpa } from '../lib/convert';
 import { ipaDistractors, pinyinDistractors } from '../lib/distractors';
 import { gradeIpa, gradePinyin, type SlotDiff } from '../lib/grade';
@@ -279,17 +279,20 @@ export function quizSection(): HTMLElement {
     const p2i = item.dir === 'p2i';
     const answer = p2i ? ipaText(item.ipa.text) : h('span', { class: 'py-mid' }, formatPinyin(item.ipa.written));
     const nextBtn = h('button', { type: 'button', class: 'btn', onclick: () => next() }, total() && index >= total() ? 'See results' : 'Next question');
-    feedback.replaceChildren(
+    const nodes: HTMLElement[] = [
       h('div', { class: `verdict ${ok ? 'ok' : 'no'}` },
         h('p', { class: 'verdict-title' }, ok ? 'Correct.' : given ? 'Not quite.' : 'Answer'),
         h('p', {}, ok ? 'Lin writes ' : 'Lin’s answer: ', answer),
         extra ? h('p', { class: 'small' }, extra) : null,
       ),
-      ok
-        ? h('details', { class: 'why' }, h('summary', {}, 'Why this answer'), breakdown(item, null))
-        : h('div', {}, diffs && diffs.length ? h('p', { class: 'small muted' }, 'Highlighted: the parts that differ, with the rule for each.') : null, breakdown(item, diffs && diffs.length ? diffs : null)),
-      h('div', { class: 'next-row' }, nextBtn),
-    );
+    ];
+    if (!ok) {
+      nodes.push(
+        h('div', {}, diffs && diffs.length ? h('p', { class: 'small muted' }, 'Highlighted: the parts that differ, with the rule for each.') : null, breakdown(item, diffs && diffs.length ? diffs : null)),
+      );
+    }
+    nodes.push(h('div', { class: 'next-row' }, nextBtn));
+    feedback.replaceChildren(...nodes);
     // Update the score line
     const head = stage.querySelector('.q-head');
     head?.replaceWith(header());
@@ -344,12 +347,6 @@ export function quizSection(): HTMLElement {
   }
   idle();
 
-  const stop = h('details', { class: 'ref-block rules-stop' },
-    h('summary', {}, 'Where the rules stop'),
-    h('p', { class: 'small' }, 'These words don’t follow the rules above in real speech, or Lin’s print disagrees with her own rule. The quiz leaves them out.'),
-    h('ul', { class: 'notes' }, RULES_STOP.map((r) => h('li', {}, h('strong', {}, r.example), ' — ', r.why))),
-  );
-
   return h('section', { id: 'quiz', class: 'section', 'aria-labelledby': 'quiz-h' },
     h('div', { class: 'section-head' },
       h('h2', { id: 'quiz-h' }, 'Quiz'),
@@ -357,6 +354,5 @@ export function quizSection(): HTMLElement {
     ),
     controls,
     stage,
-    stop,
   );
 }
