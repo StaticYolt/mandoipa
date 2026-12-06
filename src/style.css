@@ -239,7 +239,6 @@ table.ref { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .score-big { font-size: 2.6rem; font-weight: 600; line-height: 1; }
 .misses { display: grid; gap: 6px; width: 100%; }
 .misses li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 8px 12px; background: var(--sunk); border-radius: 10px; font-size: 1.1rem; }
-.rules-stop { margin-top: 16px; }
 
 /* Footer, toast */
 .site-foot { border-top: 1px solid var(--line); margin-top: 24px; padding: 28px 0 48px; color: var(--muted); font-size: 0.85rem; }

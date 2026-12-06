@@ -1,6 +1,6 @@
 import { QUIZ_PALETTE } from '../data/symbols';
 import { SYLLABLES } from '../data/syllables';
-import { RULES_STOP, WORDS } from '../data/words';
+import { WORDS } from '../data/words';
 import { wordToIpa, type Slot, type WordIpa } from '../lib/convert';
 import { ipaDistractors, pinyinDistractors } from '../lib/distractors';
 import { gradeIpa, gradePinyin, type SlotDiff } from '../lib/grade';
@@ -347,12 +347,6 @@ export function quizSection(): HTMLElement {
   }
   idle();
 
-  const stop = h('details', { class: 'ref-block rules-stop' },
-    h('summary', {}, 'Where the rules stop'),
-    h('p', { class: 'small' }, 'These words don’t follow the rules above in real speech, or Lin’s print disagrees with her own rule. The quiz leaves them out.'),
-    h('ul', { class: 'notes' }, RULES_STOP.map((r) => h('li', {}, h('strong', {}, r.example), ' — ', r.why))),
-  );
-
   return h('section', { id: 'quiz', class: 'section', 'aria-labelledby': 'quiz-h' },
     h('div', { class: 'section-head' },
       h('h2', { id: 'quiz-h' }, 'Quiz'),
@@ -360,6 +354,5 @@ export function quizSection(): HTMLElement {
     ),
     controls,
     stage,
-    stop,
   );
 }
