@@ -9,7 +9,7 @@ export interface Example {
 }
 
 export interface Vowel {
-  id: string; // audio file name: audio/<id>.mp3
+  id: string; // audio file name: audio/<id>.wav
   symbol: string;
   name: string;
   height: number;
@@ -36,8 +36,8 @@ const ex = (pinyin: string, ipa: string, gloss: string, ref: string): Example =>
 export const VOWELS: Vowel[] = [
   v('i', 0, 0, false, 'close front unrounded', {
     putonghua: true,
-    pinyin: 'i as the vowel after most consonants, and in ai, ei',
-    examples: [ex('bǐ', '[pi]214', 'pen', '(11a)')],
+    pinyin: 'i as the only vowel, except after z, c, s, zh, ch, sh, r (also the second half of ai, ei)',
+    examples: [ex('bǐ', '[pi]214', 'pen', '(11a)'), ex('xīn', '[ɕin]55', 'new', '(11a)')],
   }),
   v('y', 0, 0, true, 'close front rounded', {
     putonghua: true,
@@ -49,8 +49,8 @@ export const VOWELS: Vowel[] = [
   v('ɯ', 0, 4, false, 'close back unrounded'),
   v('u', 0, 4, true, 'close back rounded', {
     putonghua: true,
-    pinyin: 'u in a syllable with no final consonant; o in ao, iao and ong',
-    examples: [ex('kū', '[kʰu]55', 'cry', '(11b)'), ex('gāo', '[kɑu]55', 'high, tall', '(12b)')],
+    pinyin: 'u as the only vowel in a syllable with no ending; o before ng (ong) (also the second half of ou, ao, iao)',
+    examples: [ex('kū', '[kʰu]55', 'cry', '(11b)'), ex('dōng', '[tuŋ]55', 'east', '(12b)')],
   }),
   v('ɪ', 1, 1, false, 'near-close near-front unrounded'),
   v('ʏ', 1, 1, true, 'near-close near-front rounded'),

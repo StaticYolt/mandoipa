@@ -1,8 +1,8 @@
 import type { Vowel } from '../data/vowels';
 
-// Plays audio/<id>.mp3 when it exists. Until real recordings are added, a placeholder
-// vowel is synthesized: a buzz filtered through rough formants, so front/back and high/low
-// vowels at least sound different. Dropping an mp3 into public/audio/ replaces it.
+// Plays the recording audio/<id>.wav. Every vowel and tray sound has one (see
+// public/audio/CREDITS.txt). If a file is missing or fails to load, a placeholder is
+// synthesized instead: a buzz filtered through rough formants.
 
 const F1 = [280, 330, 400, 500, 600, 720, 820]; // by height 0 (close) … 6 (open)
 const F2 = [2300, 2000, 1500, 1150, 900]; // by backness 0 (front) … 4 (back)
@@ -35,7 +35,7 @@ export function play(v: Vowel): Promise<AudioKind> {
     return Promise.resolve('placeholder');
   }
   return new Promise((resolve) => {
-    const a = new Audio(`audio/${v.id}.mp3`);
+    const a = new Audio(`audio/${v.id}.wav`);
     current = a;
     let done = false;
     const fallback = () => {

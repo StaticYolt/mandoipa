@@ -1,0 +1,106 @@
+Pack downloaded from Freesound
+----------------------------------------
+
+"IPA Vowels"
+
+This Pack of sounds contains sounds by the following user:
+ - ipapronunciations ( https://freesound.org/people/ipapronunciations/ )
+
+You can find this pack online at: https://freesound.org/people/ipapronunciations/packs/35567/
+
+
+Licenses in this Pack (see below for individual sound licenses)
+---------------------------------------------------------------
+
+Creative Commons 0: http://creativecommons.org/publicdomain/zero/1.0/
+
+
+Sounds in this Pack
+-------------------
+
+  * 640345__ipapronunciations__close-mid-back-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640345/
+    * license: Creative Commons 0
+  * 640344__ipapronunciations__close-central-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640344/
+    * license: Creative Commons 0
+  * 640343__ipapronunciations__schwa.wav.wav
+    * url: https://freesound.org/s/640343/
+    * license: Creative Commons 0
+  * 640342__ipapronunciations__open-mid-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640342/
+    * license: Creative Commons 0
+  * 640341__ipapronunciations__open-mid-central-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640341/
+    * license: Creative Commons 0
+  * 640340__ipapronunciations__open-mid-central-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640340/
+    * license: Creative Commons 0
+  * 640339__ipapronunciations__open-back-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640339/
+    * license: Creative Commons 0
+  * 640338__ipapronunciations__open-back-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640338/
+    * license: Creative Commons 0
+  * 640335__ipapronunciations__open-mid-back-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640335/
+    * license: Creative Commons 0
+  * 640334__ipapronunciations__close-mid-central-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640334/
+    * license: Creative Commons 0
+  * 640333__ipapronunciations__near-close-near-back-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640333/
+    * license: Creative Commons 0
+  * 640332__ipapronunciations__close-central-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640332/
+    * license: Creative Commons 0
+  * 640331__ipapronunciations__near-close-near-front-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640331/
+    * license: Creative Commons 0
+  * 640330__ipapronunciations__open-mid-back-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640330/
+    * license: Creative Commons 0
+  * 640329__ipapronunciations__close-back-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640329/
+    * license: Creative Commons 0
+  * 640328__ipapronunciations__near-close-near-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640328/
+    * license: Creative Commons 0
+  * 640327__ipapronunciations__open-front-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640327/
+    * license: Creative Commons 0
+  * 640326__ipapronunciations__close-mid-central-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640326/
+    * license: Creative Commons 0
+  * 640324__ipapronunciations__open-mid-front-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640324/
+    * license: Creative Commons 0
+  * 640323__ipapronunciations__near-open-central-vowel.wav.wav
+    * url: https://freesound.org/s/640323/
+    * license: Creative Commons 0
+  * 640322__ipapronunciations__u-close-back-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640322/
+    * license: Creative Commons 0
+  * 640321__ipapronunciations__y-close-front-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640321/
+    * license: Creative Commons 0
+  * 640320__ipapronunciations__near-open-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640320/
+    * license: Creative Commons 0
+  * 640319__ipapronunciations__close-mid-front-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640319/
+    * license: Creative Commons 0
+  * 640318__ipapronunciations__a-open-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640318/
+    * license: Creative Commons 0
+  * 640317__ipapronunciations__e-close-mid-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640317/
+    * license: Creative Commons 0
+  * 640316__ipapronunciations__i-close-front-unrounded-vowel.wav.wav
+    * url: https://freesound.org/s/640316/
+    * license: Creative Commons 0
+  * 640315__ipapronunciations__o-close-mid-back-rounded-vowel.wav.wav
+    * url: https://freesound.org/s/640315/
+    * license: Creative Commons 0
+
+

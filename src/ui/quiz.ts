@@ -334,16 +334,7 @@ export function quizSection(): HTMLElement {
   }
 
   function idle() {
-    const saved = storage.get<Saved[]>('mandoipa.missed', []);
-    stage.replaceChildren(
-      h('div', { class: 'q-card idle' },
-        h('p', {}, 'Pick your settings, then start. Words come from Lin’s Ch. 6 exercises plus common words that follow her rules.'),
-        h('div', { class: 'next-row' },
-          h('button', { type: 'button', class: 'btn', onclick: () => start() }, 'Start quiz'),
-          saved.length ? h('button', { type: 'button', class: 'btn btn-quiet', onclick: () => start(saved.map(itemFrom)) }, `Retry ${saved.length} missed from last time`) : null,
-        ),
-      ),
-    );
+    stage.replaceChildren(h('button', { type: 'button', class: 'btn btn-start', onclick: () => start() }, 'Start quiz'));
   }
   idle();
 

@@ -1,17 +1,14 @@
 import { FINALS } from '../data/finals';
-import { INITIALS } from '../data/initials';
 import { h, ipaText } from './dom';
 
-export function referenceSection(): HTMLElement {
-  const initials = h('table', { class: 'ref' },
-    h('thead', {}, h('tr', {}, h('th', {}, 'Pinyin'), h('th', {}, 'IPA'), h('th', {}, 'Lin group'))),
-    h('tbody', {}, INITIALS.map((i) => h('tr', {}, h('td', { class: 'py' }, i.pinyin), h('td', { class: 'ipa' }, `[${i.ipa}]`), h('td', {}, i.group)))),
-  );
+// Finals the conversion still uses but the table doesn't list.
+const HIDDEN_FINALS = new Set(['ueng']);
 
+export function finalsSection(): HTMLElement {
   const finals = h('table', { class: 'ref' },
     h('thead', {}, h('tr', {}, h('th', {}, 'After a consonant'), h('th', {}, 'IPA'), h('th', {}, 'No initial'), h('th', {}, 'IPA'), h('th', {}, 'Lin’s example'))),
     h('tbody', {},
-      FINALS.map((f) => {
+      FINALS.filter((f) => !HIDDEN_FINALS.has(f.key)).map((f) => {
         const zeroIpa = f.zero ? `[${f.zero.glide}${f.zero.rime}]` : f.zeroSpelled ? `[${f.glide}${f.rime}]` : '—';
         return h('tr', {},
           h('td', { class: 'py' }, f.spelled),
@@ -24,6 +21,16 @@ export function referenceSection(): HTMLElement {
     ),
   );
 
+  return h('section', { id: 'finals', class: 'section', 'aria-labelledby': 'finals-h' },
+    h('div', { class: 'section-head' },
+      h('h2', { id: 'finals-h' }, 'Finals'),
+      h('p', { class: 'lede' }, 'How each pinyin final is written in IPA, after a consonant and with no initial, following Lin (2007), Ch. 6.'),
+    ),
+    h('div', { class: 'ref-block' }, h('div', { class: 'table-scroll' }, finals)),
+  );
+}
+
+export function tonesSection(): HTMLElement {
   const tones = h('table', { class: 'ref' },
     h('thead', {}, h('tr', {}, h('th', {}, 'Tone'), h('th', {}, 'Alone / word-final'), h('th', {}, 'Inside a word'))),
     h('tbody', {},
@@ -35,15 +42,12 @@ export function referenceSection(): HTMLElement {
     ),
   );
 
-  return h('section', { id: 'reference', class: 'section', 'aria-labelledby': 'ref-h' },
+  return h('section', { id: 'tones', class: 'section', 'aria-labelledby': 'tones-h' },
     h('div', { class: 'section-head' },
-      h('h2', { id: 'ref-h' }, 'Conventions'),
-      h('p', { class: 'lede' }, 'Every quiz answer is computed from these three tables, which follow Lin (2007), Ch. 6.'),
+      h('h2', { id: 'tones-h' }, 'Tones'),
+      h('p', { class: 'lede' }, 'The pitch numbers written after each syllable, and how they change inside a word, following Lin (2007), Ch. 6.'),
     ),
-    h('details', { class: 'ref-block' }, h('summary', {}, 'Initials'), h('div', { class: 'table-scroll' }, initials)),
-    h('details', { class: 'ref-block' }, h('summary', {}, 'Finals'), h('div', { class: 'table-scroll' }, finals)),
-    h('details', { class: 'ref-block' },
-      h('summary', {}, 'Tones'),
+    h('div', { class: 'ref-block' },
       h('div', { class: 'table-scroll' }, tones),
       h('ul', { class: 'notes' },
         h('li', {}, 'Tone 3 sandhi: pinyin keeps both tone 3 marks; the IPA shows the change. xiǎojiě → ', ipaText('[ɕjɑu]35 [tɕje]214'), ' (15).'),

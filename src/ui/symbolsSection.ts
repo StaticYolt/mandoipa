@@ -23,7 +23,7 @@ export function symbolsSection(): HTMLElement {
 
   return h('section', { id: 'symbols', class: 'section', 'aria-labelledby': 'symbols-h' },
     h('div', { class: 'section-head' },
-      h('h2', { id: 'symbols-h' }, 'Putonghua consonants'),
+      h('h2', { id: 'symbols-h' }, 'Putonghua consonants (initials)'),
       h('p', { class: 'lede' }, 'Lin’s consonants (1)–(5), each with its pinyin letter. Every symbol copies with one click, so you don’t have to hunt for them on a keyboard. These don’t play sound yet.'),
     ),
     strip,

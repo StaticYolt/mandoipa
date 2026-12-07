@@ -4,7 +4,7 @@ A static site for learning Putonghua IPA in the conventions of Yen-Hwei Lin, *Th
 
 - **Vowel chart**: click a vowel to hear it and copy it. Putonghua vowels sit on a tinted circle; an "off the chart" tray holds [ɹ̩], [əɹ] and the glides.
 - **Putonghua consonants**: Lin's 22 Putonghua consonants with their pinyin letters, each one click from the clipboard.
-- **Conventions**: the initials, finals and tone tables every answer is computed from.
+- **Finals** and **Tones**: the tables every answer is computed from.
 - **Quiz**: pinyin → IPA and IPA → pinyin, multiple choice or typed, syllables or words. Wrong answers show which part (initial, glide, rime, tone) broke and the rule behind it.
 
 ## Develop
@@ -34,7 +34,7 @@ Push to `main`, then in the repo's **Settings → Pages**, set **Source** to **G
 
 ## Audio
 
-Each vowel looks for `public/audio/<id>.mp3` first, where `<id>` is the vowel's name with dashes, e.g. `close-mid-back-unrounded.mp3`, `apical-vowel.mp3`, `palatal-glide.mp3` (see `src/data/vowels.ts`). Until a file exists, the browser plays a synthesized placeholder. Adding a file needs no code change.
+Each vowel looks for `public/audio/<id>.wav` first, where `<id>` is the vowel's name with dashes, e.g. `close-mid-back-unrounded.wav`, `apical-vowel.wav`, `palatal-glide.wav` (see `src/data/vowels.ts`). All 28 chart vowels and the five off-chart sounds have recordings (chart vowels: Freesound "IPA Vowels" pack, CC0; see `public/audio/CREDITS.txt`). If a file is missing, the browser plays a synthesized placeholder. Adding a file needs no code change.
 
 ## Chinese font
 

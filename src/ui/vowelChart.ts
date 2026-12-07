@@ -1,7 +1,7 @@
 import { TRAY, VOWELS, type Vowel } from '../data/vowels';
 import { useSymbol } from './actions';
 import { play } from './audio';
-import { append, h, ipaText, storage } from './dom';
+import { append, h, ipaText } from './dom';
 
 // Chart geometry in SVG units (viewBox 0 0 400 300).
 const TOP = 30;
@@ -30,7 +30,6 @@ function position(v: Vowel): { x: number; y: number; dot?: { x: number; y: numbe
 
 export function vowelSection(): HTMLElement {
   const panel = h('div', { class: 'detail', 'aria-live': 'off' });
-  let only = storage.get('mandoipa.ptOnly', false);
 
   const show = (v: Vowel) => {
     panel.replaceChildren();
@@ -116,14 +115,7 @@ export function vowelSection(): HTMLElement {
     h('div', { class: 'tray-row' }, TRAY.map((v) => button(v))),
   );
 
-  const toggle = h('input', { type: 'checkbox', id: 'pt-only' });
-  toggle.checked = only;
-  const wrap = h('div', { class: `chart-wrap ${only ? 'pt-only' : ''}` }, chart, tray);
-  toggle.addEventListener('change', () => {
-    only = toggle.checked;
-    wrap.classList.toggle('pt-only', only);
-    storage.set('mandoipa.ptOnly', only);
-  });
+  const wrap = h('div', { class: 'chart-wrap' }, chart, tray);
 
   show(VOWELS.find((v) => v.symbol === 'ɤ')!);
 
@@ -131,7 +123,6 @@ export function vowelSection(): HTMLElement {
     h('div', { class: 'section-head' },
       h('h2', { id: 'vowels-h' }, 'Vowel chart'),
       h('p', { class: 'lede' }, 'Click any vowel to hear it and copy it. Where symbols come in pairs, the right one is rounded. ', 'Vowels on a ', h('span', { class: 'pt-key' }, h('span', { class: 'pt-dot', 'aria-hidden': 'true' }), 'tinted circle'), ' are the ones Lin uses for Putonghua.'),
-      h('label', { class: 'switch', for: 'pt-only' }, toggle, h('span', {}, 'Putonghua vowels only')),
     ),
     h('div', { class: 'chart-layout' }, wrap, panel),
   );

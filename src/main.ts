@@ -10,7 +10,7 @@ import './style.css';
 import { initToast } from './ui/actions';
 import { h, ipaText } from './ui/dom';
 import { quizSection } from './ui/quiz';
-import { referenceSection } from './ui/reference';
+import { finalsSection, tonesSection } from './ui/reference';
 import { symbolsSection } from './ui/symbolsSection';
 import { vowelSection } from './ui/vowelChart';
 
@@ -30,5 +30,5 @@ const intro = h('section', { class: 'intro', 'aria-labelledby': 'intro-h' },
   ),
 );
 
-main.append(intro, vowelSection(), symbolsSection(), referenceSection(), quizSection());
+main.append(intro, vowelSection(), symbolsSection(), finalsSection(), tonesSection(), quizSection());
 initToast();
