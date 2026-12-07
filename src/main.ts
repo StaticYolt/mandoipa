@@ -17,9 +17,9 @@ import { vowelSection } from './ui/vowelChart';
 const main = document.getElementById('main')!;
 
 const intro = h('section', { class: 'intro', 'aria-labelledby': 'intro-h' },
-  h('h1', { id: 'intro-h' }, 'Putonghua in IPA, the way Lin writes it'),
+  h('h1', { id: 'intro-h' }, 'Putonghua in IPA, Lin Style'),
   h('p', { class: 'intro-lede' },
-    'Pinyin letters don’t keep one sound each, so reading pinyin well doesn’t mean you can write IPA. Hear the vowels, copy any symbol, then drill the rules both ways.',
+    'Pinyin letters don’t keep one sound each, so reading pinyin well doesn’t mean you can write IPA.',
   ),
   h('div', { class: 'primer' },
     h('p', { class: 'primer-label' }, 'How to read the notation'),

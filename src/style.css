@@ -50,8 +50,8 @@ nav a:hover { color: var(--ink); background: var(--chrome-hover); }
 
 /* Intro */
 .intro { padding: 48px 0 24px; display: grid; gap: 20px; }
-.intro h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; max-width: 20ch; }
-.intro-lede { font-size: 1.1rem; color: var(--muted); max-width: 60ch; }
+.intro h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+.intro-lede { font-size: 1.1rem; color: var(--muted); }
 .primer { background: var(--surface); border: 4px solid var(--line); border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; max-width: 720px; }
 .primer-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
 .primer-example { font-size: 1.5rem; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -67,7 +67,7 @@ nav a:hover { color: var(--ink); background: var(--chrome-hover); }
 .section h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em; }
 .section h3 { font-size: 1.05rem; font-weight: 600; margin: 24px 0 10px; }
 .section h4 { font-size: 0.95rem; font-weight: 600; }
-.lede { color: var(--muted); max-width: 70ch; }
+.lede { color: var(--muted); }
 .pt-key { color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
 .pt-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent); }
 
@@ -190,13 +190,6 @@ table.ref { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
 .verdict-title { font-weight: 600; }
 .verdict.ok .verdict-title { color: var(--ok); }
 .verdict.no .verdict-title { color: var(--warn); }
-.breakdown { display: grid; gap: 10px; }
-.bd-row { display: grid; gap: 6px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; }
-.bd-pair { display: flex; align-items: baseline; gap: 10px; font-size: 1.25rem; }
-.bd-py { font-weight: 600; }
-.slotted .wrong, .tone-num.wrong { background: var(--warn-soft); color: var(--warn); border-radius: 3px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.bd-notes { display: grid; gap: 4px; font-size: 0.92rem; }
-.slot-label { display: inline-block; min-width: 4.2rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
 .next-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .done { justify-items: start; }
 .score-big { font-size: 2.6rem; font-weight: 600; line-height: 1; }

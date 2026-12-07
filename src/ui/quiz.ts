@@ -1,10 +1,10 @@
 import { QUIZ_PALETTE } from '../data/symbols';
 import { SYLLABLES } from '../data/syllables';
 import { WORDS } from '../data/words';
-import { wordToIpa, type Slot, type WordIpa } from '../lib/convert';
+import { wordToIpa, type WordIpa } from '../lib/convert';
 import { ipaDistractors, pinyinDistractors } from '../lib/distractors';
-import { gradeIpa, gradePinyin, type SlotDiff } from '../lib/grade';
-import { formatPinyin, markSyllable, parsePinyin, type Syl, type Tone } from '../lib/pinyin';
+import { gradeIpa, gradePinyin } from '../lib/grade';
+import { formatPinyin, parsePinyin, type Syl } from '../lib/pinyin';
 import { insertInto, setInsertTarget } from './actions';
 import { h, ipaText, storage } from './dom';
 
@@ -33,7 +33,6 @@ interface Saved {
 }
 
 const DEFAULTS: Settings = { direction: 'mixed', size: 'word', style: 'mc', length: 10 };
-const SLOT_LABEL: Record<Slot, string> = { initial: 'Initial', medial: 'Glide', rime: 'Rime', tone: 'Tone' };
 
 const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
 const shuffle = <T,>(a: T[]): T[] => {
@@ -88,32 +87,6 @@ function segmented<T extends string | number>(name: string, label: string, optio
       }),
     ),
   );
-}
-
-/** Expected IPA for one syllable with the wrong slots marked. */
-function slotIpa(ipa: WordIpa, index: number, wrong: Slot[]): HTMLElement {
-  const s = ipa.syllables[index];
-  const part = (slot: Slot, text: string) => (text ? h('span', { class: `slot-${slot} ${wrong.includes(slot) ? 'wrong' : ''}` }, text) : null);
-  return h('span', { class: 'ipa slotted' }, '[', part('initial', s.onset), part('medial', s.glide), part('rime', s.rime), ']', h('span', { class: `tone-num ${wrong.includes('tone') ? 'wrong' : ''}` }, s.value));
-}
-
-function breakdown(item: Item, diffs: SlotDiff[] | null): HTMLElement {
-  const rows = item.ipa.syllables.map((s, i) => {
-    const wrong = diffs?.find((d) => d.index === i)?.slots ?? [];
-    const slots: Slot[] = diffs ? wrong : (['initial', 'medial', 'rime', 'tone'] as Slot[]);
-    const notes = slots
-      .map((slot) => {
-        const note = s.notes[slot] ?? (slot === 'medial' ? 'This syllable has no glide.' : '');
-        return note ? h('li', {}, h('span', { class: 'slot-label' }, SLOT_LABEL[slot]), note) : null;
-      })
-      .filter(Boolean);
-    const written = item.ipa.written[i];
-    return h('div', { class: 'bd-row' },
-      h('div', { class: 'bd-pair' }, h('span', { class: 'bd-py' }, markSyllable(written.base, written.tone as Tone)), h('span', { class: 'arrow', 'aria-hidden': 'true' }, '→'), slotIpa(item.ipa, i, wrong)),
-      notes.length ? h('ul', { class: 'bd-notes' }, notes) : null,
-    );
-  });
-  return h('div', { class: 'breakdown' }, rows);
 }
 
 export function quizSection(): HTMLElement {
@@ -203,10 +176,8 @@ export function quizSection(): HTMLElement {
         const ok = opt === correct;
         b.classList.add(ok ? 'right' : 'chosen-wrong');
         if (!ok) grid.querySelectorAll('button')[options.indexOf(correct)].classList.add('right');
-        let diffs: SlotDiff[] | null = null;
-        if (!ok) diffs = p2i ? gradeIpa(opt, item.ipa).diffs : gradePinyin(opt, item.ipa).diffs;
         const invalid = !ok && !p2i && !gradePinyin(opt, item.ipa).readable;
-        showFeedback(item, feedback, ok, opt, diffs, invalid ? 'That spelling breaks one of pinyin’s spelling conventions (§6.2).' : '');
+        showFeedback(item, feedback, ok, opt, invalid ? 'That spelling breaks one of pinyin’s spelling conventions (§6.2).' : '');
       });
       grid.append(b);
     });
@@ -251,16 +222,16 @@ export function quizSection(): HTMLElement {
       giveUp.remove();
       form.querySelectorAll('.key').forEach((k) => ((k as HTMLButtonElement).disabled = true));
       setInsertTarget(null);
-      if (gaveUp) return showFeedback(item, feedback, false, '', null, 'Here is the answer.');
+      if (gaveUp) return showFeedback(item, feedback, false, '', 'Here is the answer.');
       if (p2i) {
         const g = gradeIpa(value, item.ipa);
-        showFeedback(item, feedback, g.correct, value, g.correct ? null : g.diffs, g.countMismatch ? `Lin’s answer has ${item.ipa.syllables.length} syllable${item.ipa.syllables.length > 1 ? 's' : ''}, each with its own tone number.` : '');
+        showFeedback(item, feedback, g.correct, value, g.countMismatch ? `Lin’s answer has ${item.ipa.syllables.length} syllable${item.ipa.syllables.length > 1 ? 's' : ''}, each with its own tone number.` : '');
       } else {
         const g = gradePinyin(value, item.ipa);
         let extra = '';
         if (!g.readable) extra = 'That couldn’t be read as pinyin syllables. Check the spelling conventions (§6.2).';
         else if (g.correct && !g.sameSpelling) extra = `Lin spells it ${g.expectedPinyin}. Both give the same IPA, because pinyin writes the tone before sandhi.`;
-        showFeedback(item, feedback, g.correct, value, g.correct ? null : g.diffs, extra);
+        showFeedback(item, feedback, g.correct, value, extra);
       }
     };
     form.addEventListener('submit', (e) => {
@@ -272,7 +243,7 @@ export function quizSection(): HTMLElement {
     return form;
   }
 
-  function showFeedback(item: Item, feedback: HTMLElement, ok: boolean, given: string, diffs: SlotDiff[] | null, extra: string) {
+  function showFeedback(item: Item, feedback: HTMLElement, ok: boolean, given: string, extra: string) {
     answered++;
     if (ok) score++;
     else misses.push(item);
@@ -286,11 +257,6 @@ export function quizSection(): HTMLElement {
         extra ? h('p', { class: 'small' }, extra) : null,
       ),
     ];
-    if (!ok) {
-      nodes.push(
-        h('div', {}, diffs && diffs.length ? h('p', { class: 'small muted' }, 'Highlighted: the parts that differ, with the rule for each.') : null, breakdown(item, diffs && diffs.length ? diffs : null)),
-      );
-    }
     nodes.push(h('div', { class: 'next-row' }, nextBtn));
     feedback.replaceChildren(...nodes);
     // Update the score line
@@ -341,7 +307,7 @@ export function quizSection(): HTMLElement {
   return h('section', { id: 'quiz', class: 'section', 'aria-labelledby': 'quiz-h' },
     h('div', { class: 'section-head' },
       h('h2', { id: 'quiz-h' }, 'Quiz'),
-      h('p', { class: 'lede' }, 'Pinyin → IPA and IPA → pinyin, graded against Lin’s conventions. Wrong answers show which part broke and the rule behind it.'),
+      h('p', { class: 'lede' }, 'Pinyin → IPA and IPA → pinyin, graded against Lin’s conventions.'),
     ),
     controls,
     stage,
