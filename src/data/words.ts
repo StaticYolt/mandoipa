@@ -108,7 +108,6 @@ export const WORDS: Word[] = [
   w('文化', 'wen2 hua4', 'culture'),
   w('外国', 'wai4 guo2', 'foreign country'),
   w('温度', 'wen1 du4', 'temperature'),
-  w('渔翁', 'yu2 weng1', 'old fisherman'),
   w('儿子', 'er2 zi0', 'son'),
   w('二月', 'er4 yue4', 'February'),
   w('吃饭', 'chi1 fan4', 'to eat a meal'),

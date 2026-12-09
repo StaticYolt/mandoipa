@@ -5,7 +5,7 @@
 const byInitial: Record<string, string> = {
   '': 'a ai an ang ao e en er ou',
   y: 'yi ya yao ye you yan yin yang ying yong yu yue yuan yun',
-  w: 'wu wa wo wai wei wan wen wang weng',
+  w: 'wu wa wo wai wei wan wen wang',
   b: 'ba bo bai bei bao ban ben bang beng bi biao bie bian bin bing bu',
   p: 'pa po pai pei pao pou pan pen pang peng pi piao pie pian pin ping pu',
   m: 'ma mo me mai mei mao mou man men mang meng mi miao mie miu mian min ming mu',

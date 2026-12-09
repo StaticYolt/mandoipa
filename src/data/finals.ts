@@ -50,7 +50,6 @@ export const FINALS: Final[] = [
   { key: 'uan', spelled: 'uan', glide: 'w', rime: 'an', zeroSpelled: 'wan', note: 'uan is [wan].', source: '(22) duǎn [twan]214; (13b) wàn [wan]51', status: 'Textbook example' },
   { key: 'uen', spelled: 'un', glide: 'w', rime: 'ən', zeroSpelled: 'wen', note: 'un is short for uen, so it is [wən] (Spelling Convention 3).', source: '(11b) cūn [tsʰwən]55; (20) wèn [wən]51', status: 'Textbook example' },
   { key: 'uang', spelled: 'uang', glide: 'w', rime: 'ɑŋ', zeroSpelled: 'wang', note: 'uang is [wɑŋ]: a before ng is [ɑ].', source: '(22) chuáng [tʂʰwɑŋ]35, wáng [wɑŋ]35', status: 'Textbook example' },
-  { key: 'ueng', spelled: 'ueng', glide: 'w', rime: 'əŋ', zeroSpelled: 'weng', note: 'weng is [wəŋ]: e before ng is [ə].', source: '(12a) e before ng is [ə]; no printed example', status: 'Inferred' },
 
   { key: 'ü', spelled: 'ü (u after j, q, x)', glide: '', rime: 'y', zero: { glide: 'ɥ', rime: 'y', spelled: 'yu' }, zeroSpelled: 'yu', note: 'ü (written u after j, q, x and y) is [y]; with no initial, yu is [ɥy].', source: '(11c) lǜ [ly]51; (11b) qù [tɕʰy]51; (13c) yú [ɥy]35', status: 'Textbook example' },
   { key: 'üe', spelled: 'üe (ue after j, q, x)', glide: 'ɥ', rime: 'e', zeroSpelled: 'yue', note: 'ü before a vowel is the glide [ɥ], and e after it is [e].', source: '(11c) nüè [nɥe]51; (11b) xuě [ɕɥe]214; (13c) yuè [ɥe]51', status: 'Textbook example' },

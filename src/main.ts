@@ -19,7 +19,7 @@ const main = document.getElementById('main')!;
 const intro = h('section', { class: 'intro', 'aria-labelledby': 'intro-h' },
   h('h1', { id: 'intro-h' }, 'Putonghua in IPA, Lin Style'),
   h('p', { class: 'intro-lede' },
-    'Pinyin letters don’t keep one sound each, so reading pinyin well doesn’t mean you can write IPA.',
+    'Pinyin letters don’t keep one sound each, so reading pinyin well doesn’t mean you can write IPA. Learn today using the MandoIPA trainer!',
   ),
   h('div', { class: 'primer' },
     h('p', { class: 'primer-label' }, 'How to read the notation'),

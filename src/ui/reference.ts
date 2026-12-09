@@ -1,14 +1,11 @@
 import { FINALS } from '../data/finals';
 import { h, ipaText } from './dom';
 
-// Finals the conversion still uses but the table doesn't list.
-const HIDDEN_FINALS = new Set(['ueng']);
-
 export function finalsSection(): HTMLElement {
   const finals = h('table', { class: 'ref' },
     h('thead', {}, h('tr', {}, h('th', {}, 'After a consonant'), h('th', {}, 'IPA'), h('th', {}, 'No initial'), h('th', {}, 'IPA'), h('th', {}, 'Lin’s example'))),
     h('tbody', {},
-      FINALS.filter((f) => !HIDDEN_FINALS.has(f.key)).map((f) => {
+      FINALS.map((f) => {
         const zeroIpa = f.zero ? `[${f.zero.glide}${f.zero.rime}]` : f.zeroSpelled ? `[${f.glide}${f.rime}]` : '—';
         return h('tr', {},
           h('td', { class: 'py' }, f.spelled),
